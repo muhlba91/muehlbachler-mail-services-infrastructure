@@ -6,7 +6,7 @@ require (
 	github.com/muhlba91/pulumi-shared-library v0.0.0-20261203062415-2af5c8c45c71
 	github.com/pulumi/pulumi-aws/sdk/v7 v7.55.0
 	github.com/pulumi/pulumi-command/sdk v1.3.0
-	github.com/pulumi/pulumi-hcloud/sdk v1.43.4
+	github.com/pulumi/pulumi-hcloud/sdk v1.44.0
 	github.com/pulumi/pulumi-tls/sdk/v5 v5.6.3
 	github.com/pulumi/pulumi/sdk/v3 v3.279.0
 	github.com/pulumiverse/pulumi-scaleway/sdk v1.64.0

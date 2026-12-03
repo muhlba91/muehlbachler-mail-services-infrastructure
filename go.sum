@@ -278,6 +278,8 @@ github.com/pulumi/pulumi-google-native/sdk v0.32.0 h1:QrHaP6jJGCnJbjfgEnMNtX6Y2r
 github.com/pulumi/pulumi-google-native/sdk v0.32.0/go.mod h1:7VXK3f8iBB1fyj2ZAWPPNR80BWuXnqqRtgDoPJCVKqU=
 github.com/pulumi/pulumi-hcloud/sdk v1.43.4 h1:F5+cHPvWANfAzvCwX4oyCHXlf10J2pFexVrnS73xNUU=
 github.com/pulumi/pulumi-hcloud/sdk v1.43.4/go.mod h1:ecBUQyHQLm8jh82kYGiK6Id3OiCR/cOjw2baXucwJgQ=
+github.com/pulumi/pulumi-hcloud/sdk v1.44.0 h1:/dLajG/6+jCi83p/zvuyVMuJi/7g4LSPS0MXOnD1ULY=
+github.com/pulumi/pulumi-hcloud/sdk v1.44.0/go.mod h1:HD9H13jEaZzaagzSP8IXb56+F4zm+lSQ5gMD6g9iEYA=
 github.com/pulumi/pulumi-random/sdk/v4 v4.21.6 h1:BJwl6OVO9rVhHeiqJaujCOG7R4ZXBr0mypWNuuaCQfA=
 github.com/pulumi/pulumi-random/sdk/v4 v4.21.6/go.mod h1:DEp9uhlSMfmPZZ1qFBzUUv9K2fWZa9bB+e0bpjsE5IY=
 github.com/pulumi/pulumi-tls/sdk/v5 v5.6.3 h1:u1vhOzJ+RyiHhjF+XY3QLDUO9dtU+LH6NTZ31J5RRb4=
