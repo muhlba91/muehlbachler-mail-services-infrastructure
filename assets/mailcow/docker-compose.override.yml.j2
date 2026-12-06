@@ -35,6 +35,9 @@ services:
       ofelia.job-exec.dovecot-expunge-junk.schedule: "0 0 4 * * *"
       ofelia.job-exec.dovecot-expunge-junk.command: "doveadm expunge -A mailbox 'Junk' savedbefore 4w"
       ofelia.job-exec.dovecot-expunge-junk.tty: "false"
+      ofelia.job-exec.dovecot-expunge-sent.schedule: "0 0 5 * * *"
+      ofelia.job-exec.dovecot-expunge-sent.command: "doveadm expunge -A mailbox 'Sent' savedbefore 78w"
+      ofelia.job-exec.dovecot-expunge-sent.tty: "false"
 
   mailcow-exporter:
     image: ghcr.io/mailcow/prometheus-exporter:2.1.0
