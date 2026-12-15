@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/muhlba91/pulumi-shared-library v0.0.0-20261214085821-2b943db031ab
-	github.com/pulumi/pulumi-aws/sdk/v7 v7.56.0
+	github.com/pulumi/pulumi-aws/sdk/v7 v7.58.0
 	github.com/pulumi/pulumi-command/sdk v1.3.0
 	github.com/pulumi/pulumi-hcloud/sdk v1.44.0
 	github.com/pulumi/pulumi-tls/sdk/v5 v5.6.3
