@@ -179,7 +179,7 @@ func Install(ctx *pulumi.Context,
 		}).(pulumi.AnyOutput)
 
 	postinstall(ctx, conn, installTask, opts...)
-	publishTLSKeys(ctx, conn, mailConfig, tlsKeys, installTask, opts...)
+	publishTLSKeys(ctx, conn, mailConfig, dnsConfig, tlsKeys, installTask, opts...)
 
 	return nil
 }

@@ -13,6 +13,7 @@ import (
 	"github.com/pulumi/pulumi-tls/sdk/v5/go/tls"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 
+	"github.com/muhlba91/muehlbachler-mail-services-infrastructure/pkg/model/config/dns"
 	mailConf "github.com/muhlba91/muehlbachler-mail-services-infrastructure/pkg/model/config/mail"
 	"github.com/muhlba91/muehlbachler-mail-services-infrastructure/pkg/util/mail"
 )
@@ -108,6 +109,7 @@ func createTLSKeys(
 // ctx: The Pulumi context for resource creation.
 // conn: SSH connection arguments.
 // mailConfig: The mail configuration.
+// dnsConfig: DNS configuration.
 // keys: The TLS keys of the mail server.
 // installTask: The installation task output to depend on.
 // opts: Additional Pulumi resource options.
@@ -115,11 +117,13 @@ func publishTLSKeys(
 	ctx *pulumi.Context,
 	conn *remote.ConnectionArgs,
 	mailConfig *mailConf.Config,
+	dnsConfig *dns.Config,
 	keys []*tlsKey,
 	installTask pulumi.Output,
 	opts ...pulumi.ResourceOption,
 ) {
 	mailname := mail.Mailname(*mailConfig.Main.Name)
+	_, zoneID, project := mail.DNSCoreDetails(mailConfig.Main.ZoneID, mailConfig.Main.Project, mailConfig, dnsConfig)
 
 	pulumi.All(keys[0].hash, installTask).ApplyT(func(args []any) error {
 		hash, _ := args[0].(string)
@@ -127,7 +131,7 @@ func publishTLSKeys(
 
 		script, sErr := template.Render("./assets/mailcow/tls-activate.sh.j2", map[string]any{
 			"hash":     hash,
-			"mailname": mailname, //nolint:goconst // template key
+			"mailname": mailname,
 		})
 		if sErr != nil {
 			return sErr
@@ -155,10 +159,10 @@ func publishTLSKeys(
 
 		_, rErr := record.Create(ctx, &record.CreateOptions{
 			Domain:        fmt.Sprintf("_25._tcp.%s", mailname),
-			ZoneID:        pulumi.String(*mailConfig.Main.ZoneID),
+			ZoneID:        zoneID,
 			RecordType:    recordTLSA,
 			Records:       records,
-			Project:       mailConfig.Main.Project,
+			Project:       &project,
 			PulumiOptions: []pulumi.ResourceOption{pulumi.DependsOn([]pulumi.Resource{activate})},
 		})
 		return rErr
