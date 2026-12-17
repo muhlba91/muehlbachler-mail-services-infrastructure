@@ -15,6 +15,9 @@ import (
 // protocolTCP defines the TCP protocol string used in firewall rules.
 const protocolTCP = "tcp"
 
+// protocolUDP is the UDP protocol of a firewall rule.
+const protocolUDP = "udp"
+
 // networkAllCIDR defines the CIDR blocks that represent all IP addresses.
 //
 //nolint:gochecknoglobals // global is acceptable here
@@ -90,6 +93,13 @@ func Create(
 			Direction:   "in",
 			Port:        "443",
 			Protocol:    protocolTCP,
+			SourceIPs:   networkAllCIDR,
+		},
+		{
+			Description: pulumi.String("Allow incoming HTTP/3 traffic"),
+			Direction:   "in",
+			Port:        "443",
+			Protocol:    protocolUDP,
 			SourceIPs:   networkAllCIDR,
 		},
 	}
