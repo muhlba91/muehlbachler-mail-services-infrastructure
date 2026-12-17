@@ -1,0 +1,15 @@
+#!/bin/sh
+
+### mailcow tls key ###
+# the key is passed on stdin, and never written to the Pulumi host
+base=/opt/mailcow/data/assets/ssl
+
+mkdir -p "$base/acme" || exit 1
+(umask 077 && cat > "$base/acme/{{ .file }}.new") || exit 1
+[ -s "$base/acme/{{ .file }}.new" ] || exit 1
+mv "$base/acme/{{ .file }}.new" "$base/acme/{{ .file }}" || exit 1
+
+# mailcow keeps a copy per certificate, which is only created if missing
+if [ -d "$base/{{ .mailname }}" ]; then
+    install -m 600 "$base/acme/{{ .file }}" "$base/{{ .mailname }}/{{ .type }}-key.pem" || exit 1
+fi

@@ -42,7 +42,7 @@ func createConfig(ctx *pulumi.Context,
 		ipv6, _ := args[6].(string)
 
 		dc, _ := template.Render("./assets/mailcow/config/mailcow.conf.j2", map[string]any{
-			"mailname": mail.Mailname(*mailConfig.Main.Name),
+			"mailname": mail.Mailname(*mailConfig.Main.Name), //nolint:goconst // template key
 			"db": map[string]any{
 				"auth": map[string]string{
 					"user": userPassword,

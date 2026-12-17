@@ -87,6 +87,10 @@ When using an outbound relay, the e-mail will be signed twice with DKIM.
 Usually, this doesn't create any problems. However, to increase compatibility it's advised to skip signing `message-id` and `date`.
 You can define the list of headers to signed in `dkimSignHeaders`.
 
+Pulumi creates the TLS keys of the mail server, installs them, and publishes them as `TLSA` records (DANE) for SMTP.
+Mailcow keeps them across certificate renewals, and they are not part of the backups.
+Before replacing a key, publish its `TLSA` record next to the current one, and wait for the old records to expire.
+
 ### DNS
 
 ```yaml

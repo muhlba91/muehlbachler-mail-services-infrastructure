@@ -55,7 +55,7 @@ func Install(ctx *pulumi.Context,
 
 	dockerCompose, _ := secrets.APIKeyRead.ApplyT(func(key string) string {
 		dc, _ := template.Render("./assets/mailcow/docker-compose.override.yml.j2", map[string]any{
-			"mailname": mail.Mailname(*mailConfig.Main.Name),
+			"mailname": mail.Mailname(*mailConfig.Main.Name), //nolint:goconst // template key
 			"apiKey":   key,
 		})
 		return dc
@@ -111,6 +111,11 @@ func Install(ctx *pulumi.Context,
 		return v
 	}).(pulumi.StringOutput)
 
+	tlsKeys, tlsErr := createTLSKeys(ctx, conn, mailConfig, opts...)
+	if tlsErr != nil {
+		return tlsErr
+	}
+
 	//nolint:godox // TODO is required
 	// TODO: restore doesn't work automated - https://github.com/mailcow/mailcow-dockerized/pull/5934
 	installFn, _ := mailcowVersion.ApplyT(func(version string) string {
@@ -162,11 +167,19 @@ func Install(ctx *pulumi.Context,
 					},
 					Connection: conn,
 				},
-				append(opts, configCopy, installCopy, dockerCopy)...)
+				append(
+					opts,
+					configCopy,
+					installCopy,
+					dockerCopy,
+					// mailcow generates its own keys, if they are missing at the first start
+					pulumi.DependsOn([]pulumi.Resource{tlsKeys[0].command, tlsKeys[1].command}),
+				)...)
 			return pulumi.DependsOn([]pulumi.Resource{cmd})
 		}).(pulumi.AnyOutput)
 
 	postinstall(ctx, conn, installTask, opts...)
+	publishTLSKeys(ctx, conn, mailConfig, tlsKeys, installTask, opts...)
 
 	return nil
 }

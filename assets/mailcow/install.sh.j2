@@ -29,12 +29,6 @@ else
     # fetch the backups before the first start
     rclone --config /opt/scaleway/rclone.conf copy -P scaleway:{{ .bucket.id }}/{{ .bucket.path }}/mailcow/ /opt/backup/mailcow/ || exit 1
 
-    # mailcow reuses existing tls keys, which keeps the tlsa records valid
-    if [ -d /opt/backup/mailcow/tls ]; then
-        install -d data/assets/ssl/acme
-        install -m 600 /opt/backup/mailcow/tls/*.pem data/assets/ssl/acme/ || exit 1
-    fi
-
     # temporary start
     docker compose up -d
     sleep 90
