@@ -7,38 +7,6 @@ config:
     email: postmaster@muehlbachler.io
     project: muehlbachler-dns
   muehlbachler-mail-services:mail:
-    dkimSignHeaders:
-      - from
-      - sender
-      - reply-to
-      - subject
-      - to
-      - cc
-      - mime-version
-      - content-type
-      - content-transfer-encoding
-      - content-language
-      - resent-to
-      - resent-cc
-      - resent-from
-      - resent-sender
-      - resent-message-id
-      - in-reply-to
-      - references
-      - list-id
-      - list-help
-      - list-owner
-      - list-unsubscribe
-      - list-subscribe
-      - list-post
-      - list-unsubscribe-post
-      - disposition-notification-to
-      - disposition-notification-options
-      - original-recipient
-      - openpgp
-      - autocrypt
-      - message-id
-      - date
     main:
       name: muehlbachler.io
       zoneId: muehlbachler-io

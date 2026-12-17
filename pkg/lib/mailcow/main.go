@@ -125,7 +125,6 @@ func Install(ctx *pulumi.Context,
 				"id":   config.BackupBucketID,
 				"path": config.BackupBucketPath,
 			},
-			"dkimSignHeaders": strings.Join(mailConfig.DkimSignHeaders, ":"),
 		})
 		return ic
 	}).(pulumi.StringOutput)

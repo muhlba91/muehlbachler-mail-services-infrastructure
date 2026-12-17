@@ -17,8 +17,6 @@ if [ -f /opt/mailcow.version ]; then
         should_run_finalization=1
     else
         # we are already up to date, so we can skip the rest
-        # attention: if we change file related changes for mailcow, we would skip them too
-        # in that case we would need to run the file related changes for the new version, even if the version is the same as before
         exit 0
     fi
 else
@@ -52,9 +50,6 @@ fi
 
 # Execute final parts only if an update or a fresh install happened
 if [ "$should_run_finalization" -eq 1 ]; then
-    # adopt file related changes
-    sed 's/sign_headers =.*/sign_headers = "{{ .dkimSignHeaders }}";/g' /opt/mailcow/data/conf/rspamd/local.d/dkim_signing.conf
-
     # finalize installation
     echo "{{ .version }}" > /opt/mailcow.version
 

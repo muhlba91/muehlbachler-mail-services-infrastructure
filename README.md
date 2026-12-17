@@ -80,12 +80,7 @@ mail:
     name: the domain
     zoneId: the zone identifier in Google Cloud to set the DNS entries
     project: the Google Cloud project where the zone is located (optional)
-  dkimSignHeaders: the list of headers to sign with DKIM (see note below)
 ```
-
-When using an outbound relay, the e-mail will be signed twice with DKIM.
-Usually, this doesn't create any problems. However, to increase compatibility it's advised to skip signing `message-id` and `date`.
-You can define the list of headers to signed in `dkimSignHeaders`.
 
 Pulumi creates the TLS keys of the mail server, installs them, and publishes them as `TLSA` records (DANE) for SMTP.
 Mailcow keeps them across certificate renewals, and they are not part of the backups.
