@@ -1,7 +1,7 @@
 #!/bin/sh
 
 ### ntfy ###
-cd /opt/ntfy
+cd /opt/ntfy || exit 1
 
 # installation check
 if [ -f /opt/ntfy.version ]; then
@@ -12,10 +12,8 @@ else
     systemctl daemon-reload
     systemctl enable ntfy
 
-    # restore from backup, if exists
-    set +e
-    rclone --config /opt/scaleway/rclone.conf sync -P scaleway:{{ .bucket.id }}/{{ .bucket.path }}/ntfy/ /opt/ntfy/data/
-    set -e
+    # restore from backup, if exists: a failure stops the installation, so it is retried
+    rclone --config /opt/scaleway/rclone.conf copy -P scaleway:{{ .bucket.id }}/{{ .bucket.path }}/ntfy/ /opt/ntfy/data/ || exit 1
 fi
 
 # finalize installation

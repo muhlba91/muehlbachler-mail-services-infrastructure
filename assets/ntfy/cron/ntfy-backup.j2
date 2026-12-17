@@ -1,4 +1,9 @@
 #!/bin/sh
 
+# no uploads before the install, including the restore, has finished
+[ -f /opt/ntfy.version ] || exit 0
+# an empty directory must not wipe the remote copy
+[ -n "$(ls -A /opt/ntfy/data)" ] || exit 1
+
 # upload data to scaleway
-rclone --config /opt/scaleway/rclone.conf sync -P /opt/ntfy/data/ scaleway:{{ .bucket.id }}/{{ .bucket.path }}/ntfy/ || true
+rclone --config /opt/scaleway/rclone.conf sync -P /opt/ntfy/data/ scaleway:{{ .bucket.id }}/{{ .bucket.path }}/ntfy/
