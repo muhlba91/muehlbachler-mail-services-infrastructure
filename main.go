@@ -134,7 +134,7 @@ func main() {
 		if mcErr != nil {
 			return mcErr
 		}
-		mcdErr := mailcow.CreateDNSRecords(ctx, mailConfig, instance.PublicIPv4, instance.PublicIPv6)
+		mcdErr := mailcow.CreateDNSRecords(ctx, mailConfig, dnsConfig, instance.PublicIPv4, instance.PublicIPv6)
 		if mcdErr != nil {
 			return mcdErr
 		}
