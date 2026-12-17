@@ -1,14 +1,21 @@
 #!/bin/sh
 
+# no uploads before the install, including the restore, has finished
+[ -f /opt/simplelogin.version ] || exit 0
+
 # filename format: simplelogin-YYYYMMDD_HHMMSS.dump
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 FILENAME="simplelogin-${TIMESTAMP}.dump"
 
 # run backup
-docker exec simplelogin-postgres pg_dump -U simplelogin -d simplelogin -Fc -f "/backups/${FILENAME}"
-
-# retention policy: delete backups older than 3 days
-find /opt/backup/simplelogin -maxdepth 1 -name "simplelogin-*.dump" -mtime +3 -print -delete
+backup_failed=0
+docker exec simplelogin-postgres pg_dump -U simplelogin -d simplelogin -Fc -f "/backups/${FILENAME}" || backup_failed=1
 
 # upload data to scaleway
-rclone --config /opt/scaleway/rclone.conf sync -P /opt/backup/simplelogin/ scaleway:{{ .bucket.id }}/{{ .bucket.path }}/simplelogin/ || true
+rclone --config /opt/scaleway/rclone.conf copy -P /opt/backup/simplelogin/ scaleway:{{ .bucket.id }}/{{ .bucket.path }}/simplelogin/ || exit 1
+
+# retention policy: delete backups older than 3 days, only after a complete backup and upload
+if [ "$backup_failed" -eq 0 ]; then
+    find /opt/backup/simplelogin -maxdepth 1 -name "simplelogin-*.dump" -mtime +3 -print -delete
+    rclone --config /opt/scaleway/rclone.conf delete --min-age 4d scaleway:{{ .bucket.id }}/{{ .bucket.path }}/simplelogin/
+fi

@@ -1,7 +1,7 @@
 #!/bin/sh
 
 ### mailcow ###
-cd /opt/mailcow
+cd /opt/mailcow || exit 1
 
 # flag to determine if finalization steps should run
 should_run_finalization=0
@@ -26,21 +26,29 @@ else
     systemctl daemon-reload
     systemctl enable mailcow
 
+    # fetch the backups before the first start
+    rclone --config /opt/scaleway/rclone.conf copy -P scaleway:{{ .bucket.id }}/{{ .bucket.path }}/mailcow/ /opt/backup/mailcow/ || exit 1
+
+    # mailcow reuses existing tls keys, which keeps the tlsa records valid
+    if [ -d /opt/backup/mailcow/tls ]; then
+        install -d data/assets/ssl/acme
+        install -m 600 /opt/backup/mailcow/tls/*.pem data/assets/ssl/acme/ || exit 1
+    fi
+
     # temporary start
     docker compose up -d
     sleep 90
 
     # restore from backup, if exists
-    set +e
-    rclone --config /opt/scaleway/rclone.conf sync -P scaleway:{{ .bucket.id }}/{{ .bucket.path }}/mailcow/ /opt/backup/
-    backupNumber=`ls -d1 /opt/backup/mailcow/mailcow-*/ | wc -l | tr -d ' '`
-    MAILCOW_BACKUP_LOCATION=/opt/backup/mailcow THREADS=4 /opt/mailcow/helper-scripts/backup_and_restore.sh restore << EOF
+    backupNumber=$(find /opt/backup/mailcow -maxdepth 1 -type d -name "mailcow-*" | wc -l | tr -d ' ')
+    if [ "$backupNumber" -gt 0 ]; then
+        MAILCOW_BACKUP_LOCATION=/opt/backup/mailcow THREADS=4 /opt/mailcow/helper-scripts/backup_and_restore.sh restore << EOF || exit 1
 ${backupNumber}
 0
 y
 y
 EOF
-    set -e
+    fi
 
     # stop mailcow for the systemd service to take precendence
     docker compose down

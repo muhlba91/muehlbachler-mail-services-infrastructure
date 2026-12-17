@@ -32,13 +32,13 @@ else
     sleep 180
 
     # restore from backup, if exists
-    rclone --config /opt/scaleway/rclone.conf sync -P scaleway:{{ .bucket.id }}/{{ .bucket.path }}/simplelogin/ /opt/backup/
+    rclone --config /opt/scaleway/rclone.conf copy -P scaleway:{{ .bucket.id }}/{{ .bucket.path }}/simplelogin/ /opt/backup/simplelogin/ || exit 1
     BACKUP_FILE=$(find /opt/backup/simplelogin -maxdepth 1 -name "simplelogin-*.dump" | sort -r | head -n 1)
     if [ -z "$BACKUP_FILE" ]; then
-        echo "no backup file found in $BACKUP_DIR. Skipping restore."
+        echo "no backup file found. Skipping restore."
     else
         BACKUP_BASENAME=$(basename "$BACKUP_FILE")
-        docker exec simplelogin-postgres pg_restore -U simplelogin -d simplelogin --clean --if-exists --no-owner --no-privileges --role=simplelogin "/backups/$BACKUP_BASENAME"
+        docker exec simplelogin-postgres pg_restore -U simplelogin -d simplelogin --clean --if-exists --no-owner --no-privileges --role=simplelogin "/backups/$BACKUP_BASENAME" || exit 1
     fi
 
     # stop simplelogin for the systemd service to take precendence

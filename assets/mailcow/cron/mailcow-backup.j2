@@ -1,7 +1,20 @@
 #!/bin/sh
 
+# no uploads before the install, including the restore, has finished
+[ -f /opt/mailcow.version ] || exit 0
+
 # run backup
-MAILCOW_BACKUP_LOCATION=/opt/backup/mailcow THREADS=2 /opt/mailcow/helper-scripts/backup_and_restore.sh backup all --delete-days 3
+backup_failed=0
+MAILCOW_BACKUP_LOCATION=/opt/backup/mailcow THREADS=2 /opt/mailcow/helper-scripts/backup_and_restore.sh backup all --delete-days 3 || backup_failed=1
+
+# tls keys behind the tlsa records
+install -d -m 700 /opt/backup/mailcow/tls
+install -m 600 /opt/mailcow/data/assets/ssl/acme/key.pem /opt/mailcow/data/assets/ssl/acme/ecdsa-key.pem /opt/backup/mailcow/tls/ || backup_failed=1
 
 # upload data to scaleway
-rclone --config /opt/scaleway/rclone.conf sync -P /opt/backup/mailcow/ scaleway:{{ .bucket.id }}/{{ .bucket.path }}/mailcow/ || true
+rclone --config /opt/scaleway/rclone.conf copy -P /opt/backup/mailcow/ scaleway:{{ .bucket.id }}/{{ .bucket.path }}/mailcow/ || exit 1
+
+# prune old remote backups only after a complete backup and upload
+if [ "$backup_failed" -eq 0 ]; then
+    rclone --config /opt/scaleway/rclone.conf delete --min-age 4d --exclude "tls/**" scaleway:{{ .bucket.id }}/{{ .bucket.path }}/mailcow/
+fi
