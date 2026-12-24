@@ -3,7 +3,7 @@ module github.com/muhlba91/muehlbachler-mail-services-infrastructure
 go 1.27.5
 
 require (
-	github.com/muhlba91/pulumi-shared-library v0.0.0-20261224064423-35d46638b241
+	github.com/muhlba91/pulumi-shared-library v0.0.0-20261224133455-4e1d79e48973
 	github.com/pulumi/pulumi-aws/sdk/v7 v7.58.0
 	github.com/pulumi/pulumi-command/sdk v1.3.0
 	github.com/pulumi/pulumi-hcloud/sdk v1.45.0
@@ -84,8 +84,8 @@ require (
 	github.com/pulumi/pulumi-cloud-sdk/go v1.20261210.0 // indirect
 	github.com/pulumi/pulumi-gcp/sdk/v10 v10.6.0 // indirect
 	github.com/pulumi/pulumi-google-native/sdk v0.32.0 // indirect
-	github.com/pulumi/pulumi-random/sdk/v4 v4.21.6 // indirect
-	github.com/pulumi/pulumi-vault/sdk/v7 v7.14.1 // indirect
+	github.com/pulumi/pulumi-random/sdk/v4 v4.21.7 // indirect
+	github.com/pulumi/pulumi-vault/sdk/v7 v7.15.1 // indirect
 	github.com/pulumiverse/pulumi-time/sdk v0.1.0 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/rogpeppe/go-internal v1.16.0 // indirect
