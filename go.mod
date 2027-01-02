@@ -3,7 +3,7 @@ module github.com/muhlba91/muehlbachler-mail-services-infrastructure
 go 1.27.5
 
 require (
-	github.com/muhlba91/pulumi-shared-library v0.0.0-20261231161300-df7f18fc690b
+	github.com/muhlba91/pulumi-shared-library v0.0.0-20270102021628-c47bddcfaee2
 	github.com/pulumi/pulumi-aws/sdk/v7 v7.58.0
 	github.com/pulumi/pulumi-command/sdk v1.3.0
 	github.com/pulumi/pulumi-hcloud/sdk v1.45.0
